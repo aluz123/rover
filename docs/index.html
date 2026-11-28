@@ -220,6 +220,7 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Rover", "url": "https://getrover.dev/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 13 or later", "description": "Free, open-source file search for Mac. Press Option-Space, type like you talk, and find any file in about 2 ms.", "downloadUrl": "https://github.com/aluz123/rover/releases/latest/download/Rover.zip", "author": {"@type": "Person", "name": "Alex Towfigh"}, "license": "https://opensource.org/licenses/MIT", "sameAs": ["https://github.com/aluz123/rover"], "offers": [{"@type": "Offer", "name": "Rover", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Rover Pro", "price": "9.95", "priceCurrency": "USD", "url": "https://getrover.dev/pro", "description": "$2.95 the first month, then $9.95 a month"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Rover ask for Full Disk Access?", "acceptedAnswer": {"@type": "Answer", "text": "macOS hides folders like Documents, Desktop and Downloads from apps until you allow it. Rover reads file names (not contents) to build its index. You can also allow just Desktop, Documents and Downloads instead."}}, {"@type": "Question", "name": "Does anything leave my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "No. The index lives on your Mac and holds names, dates and sizes only. The one exception is the optional assistant (⇥ Tab), which sends your question and file names to Claude only when you ask it something."}}, {"@type": "Question", "name": "Is there AI in the search?", "acceptedAnswer": {"@type": "Answer", "text": "No. Search is a fast index plus a plain-English parser, a hand-made synonym list and a ranking function, all in Swift with no dependencies. That is why it takes about 2 ms and works offline."}}, {"@type": "Question", "name": "How is it different from Spotlight, Raycast or Alfred?", "acceptedAnswer": {"@type": "Answer", "text": "Spotlight finds files if you remember their name. Raycast and Alfred are launchers that use Spotlight's file search. Rover keeps its own index and understands how people actually remember files: typos, “last summer”, “in downloads”, “the short version”. In our benchmark it found the right file 95% of the time, versus 58% for Spotlight."}}, {"@type": "Question", "name": "Why does macOS warn me the first time I open it?", "acceptedAnswer": {"@type": "Answer", "text": "Rover isn't notarized by Apple yet. Open System Settings → Privacy & Security and click Open Anyway, or build it from source with one command."}}, {"@type": "Question", "name": "Will Free Up Space delete my files?", "acceptedAnswer": {"@type": "Answer", "text": "Never permanently. It only suggests; you choose. Files go to the Trash, or to a backup drive with the original sent to the Trash after the copy is checked, and ⌘Z puts everything back. It never suggests iCloud files, code projects or Apple's apps."}}, {"@type": "Question", "name": "Does it slow my Mac down?", "acceptedAnswer": {"@type": "Answer", "text": "It indexes about 225,000 files in about 2 seconds at launch, then follows changes live. At rest it uses close to 0% CPU and about 30 MB of memory."}}, {"@type": "Question", "name": "Is Rover really free? What's Rover Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Search, Quick Look, moves with undo, app launching, the assistant and automations are free and open source. Rover Pro is an optional subscription: $2.95 for the first month, then $9.95 a month. It adds sending huge files straight to anyone, Free Up Space, searches the text in your screenshots, finds photos by what's in them, searches backup drives that aren't plugged in, and adds pinned files, your own shortcut and a monthly space checkup. Pro is closed source and comes in the official app."}}, {"@type": "Question", "name": "How do I uninstall it?", "acceptedAnswer": {"@type": "Answer", "text": "Quit Rover from its menu, drag it from Applications to the Trash, and delete ~/Library/Application Support/Rover."}}]}]</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/assets/consent.js"></script>
 </head>
 <body>
 <canvas id="sky"></canvas><div class="grain"></div>
@@ -411,42 +412,66 @@
 <footer><div class="wrap">
   <a class="brand" href="#"><img src="assets/icon-64.png" alt="" style="width:24px;height:24px;border-radius:6px">Rover</a>
   <span>Built by Alex Towfigh · MIT License</span>
-  <span style="margin-left:auto;display:flex;gap:20px"><a href="#" data-repo>GitHub</a><a href="#" data-repo-path="/releases">Releases</a><a href="#" data-repo-path="/issues">Report a miss</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+  <span style="margin-left:auto;display:flex;gap:20px"><a href="#" data-repo>GitHub</a><a href="#" data-repo-path="/releases">Releases</a><a href="#" data-repo-path="/issues">Report a miss</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#" data-cookie-settings>Cookie settings</a></span>
 </div></footer>
 
-<dialog id="dl-note" style="max-width:440px;border:0;border-radius:18px;padding:26px;background:#1d1a33;color:#ece9ff;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.7);font:15px/1.6 var(--sans,system-ui)">
-  <h3 style="margin:0 0 6px;font-size:19px">Your download has started</h3>
-  <p style="margin:0 0 14px;color:#b9b4d6">Rover isn't notarized by Apple yet, so macOS asks once before opening it. It's safe, and the code is <a href="#" data-repo style="color:#ffa766">open source</a>.</p>
-  <ol style="margin:0 0 18px;padding-left:20px;color:#ece9ff">
-    <li>Unzip Rover and drag it into <b>Applications</b>.</li>
-    <li>Open it. When macOS says it can't check it, click <b>Done</b>.</li>
-    <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
-    <li>Press <b>⌥ Space</b>. You only do this once.</li>
-  </ol>
-  <form id="dl-sub" style="margin:0 0 16px;padding:14px;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,138,61,.45) inset">
-    <div style="font-size:15px;font-weight:700;margin-bottom:3px">🔔 Get notified about updates &amp; new features</div>
-    <div style="font-size:12.5px;color:#b9b4d6;margin-bottom:10px">Rover is brand new and ships fixes and features every week. Rover can't update itself yet, so this is how you'll hear about new versions.</div>
+<dialog id="dl-note" style="max-width:460px;width:calc(100% - 32px);border:0;border-radius:18px;padding:26px;background:#1d1a33;color:#ece9ff;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.7);font:15px/1.6 var(--sans,system-ui)">
+  <form id="dl-sub" style="margin:0">
+    <h3 style="margin:0 0 4px;font-size:20px">🔔 Get notified about updates &amp; new features</h3>
+    <p style="margin:0 0 14px;color:#b9b4d6;font-size:14px">Rover is brand new and ships fixes and features every week. Leave your email and you'll hear about every new version.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <input name="name" placeholder="Name" autocomplete="name" maxlength="80" style="flex:1 1 120px;min-width:0;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:#14122a;color:#ece9ff;font:inherit;font-size:14px">
-      <input name="email" type="email" required placeholder="you@email.com" autocomplete="email" style="flex:2 1 170px;min-width:0;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:#14122a;color:#ece9ff;font:inherit;font-size:14px">
+      <input name="name" placeholder="Name" autocomplete="name" maxlength="80" style="flex:1 1 140px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#14122a;color:#ece9ff;font:inherit;font-size:14.5px">
+      <input name="email" type="email" placeholder="you@email.com" autocomplete="email" style="flex:1 1 140px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#14122a;color:#ece9ff;font:inherit;font-size:14.5px;flex-grow:2">
     </div>
-    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12.5px;line-height:1.45;color:#b9b4d6"><input name="consent" type="checkbox" required style="margin-top:2px"> Email me about Rover updates and new features. Unsubscribe anytime. See the <a href="/privacy" style="color:#ffa766">privacy policy</a>.</label>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px"><span id="dl-sub-msg" style="font-size:12.5px;color:#8d88ad"></span><button class="btn btn-primary" style="border:0;cursor:pointer;padding:8px 16px;font-size:13.5px">Notify me</button></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12.5px;line-height:1.45;color:#b9b4d6"><input name="consent" type="checkbox" style="margin-top:2px"> Email me about Rover updates and new features. Unsubscribe anytime. See the <a href="/privacy" style="color:#ffa766">privacy policy</a>.</label>
+    <div id="dl-sub-msg" style="font-size:12.5px;color:#ff9b8a;min-height:18px;margin-top:6px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px">
+      <a href="#" id="dl-skip" style="font-size:13px;color:#8d88ad">Skip, just download</a>
+      <button class="btn btn-primary" style="border:0;cursor:pointer">Download Rover</button>
+    </div>
   </form>
-  <form method="dialog" style="text-align:right;margin:0"><button class="btn btn-primary" style="border:0;cursor:pointer">Got it</button></form>
-<script>
-document.getElementById("dl-sub").addEventListener("submit", async e => {
-  e.preventDefault(); const f = e.target, m = document.getElementById("dl-sub-msg");
-  m.textContent = "Saving…";
-  try {
-    const r = await fetch("https://2vuj57yjf66jxtzuyyipubfpui0niiey.lambda-url.us-east-1.on.aws/subscribe", { method: "POST", headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ name: f.name.value, email: f.email.value, consent: f.consent.checked, source: "download" }) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok) { window.roverTrack && roverTrack("signup"); f.innerHTML = '<div style="font-size:14px">You\'re in. We\'ll email you when there\'s something new.</div>'; } else { m.textContent = j.error || "Couldn't save that. Try again."; }
-  } catch (err) { m.textContent = "Couldn't reach the server. Try again."; }
-});
-</script>
+  <div id="dl-steps" hidden>
+    <h3 style="margin:0 0 6px;font-size:19px" id="dl-steps-title">Your download has started</h3>
+    <p style="margin:0 0 14px;color:#b9b4d6">Rover isn't notarized by Apple yet, so macOS asks once before opening it. It's safe, and the code is <a href="#" data-repo style="color:#ffa766">open source</a>.</p>
+    <ol style="margin:0 0 18px;padding-left:20px">
+      <li>Unzip Rover and drag it into <b>Applications</b>.</li>
+      <li>Open it. When macOS says it can't check it, click <b>Done</b>.</li>
+      <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+      <li>Press <b>⌥ Space</b>. You only do this once.</li>
+    </ol>
+    <form method="dialog" style="text-align:right;margin:0"><button class="btn btn-primary" style="border:0;cursor:pointer">Got it</button></form>
+  </div>
 </dialog>
+<script>
+(() => {
+  const d = document.getElementById("dl-note"), f = document.getElementById("dl-sub"), m = document.getElementById("dl-sub-msg"), steps = document.getElementById("dl-steps");
+  const go = (signed) => {
+    location.href = ZIP;   // starts the download; the page stays
+    window.roverTrack && roverTrack("download"); window.gtag && gtag("event", "file_download", { file_name: "Rover.zip", signed_up: !!signed });
+    f.hidden = true; steps.hidden = false;
+    if (signed) document.getElementById("dl-steps-title").textContent = "You're in. Your download has started";
+  };
+  document.querySelectorAll("[data-download]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); f.hidden = false; steps.hidden = true; m.textContent = ""; d.showModal();
+  }));
+  document.getElementById("dl-skip").addEventListener("click", e => { e.preventDefault(); go(false); });
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = f.email.value.trim();
+    if (!email) return go(false);
+    if (!f.consent.checked) { m.textContent = "Tick the box so we can email you, or use “Skip, just download”."; return; }
+    m.style.color = "#8d88ad"; m.textContent = "Saving…";
+    try {
+      const r = await fetch("https://2vuj57yjf66jxtzuyyipubfpui0niiey.lambda-url.us-east-1.on.aws/subscribe", { method: "POST", headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ name: f.name.value, email, consent: true, source: "download" }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { m.style.color = "#ff9b8a"; m.textContent = j.error || "Couldn't save that. Check the email or skip."; return; }
+      window.roverTrack && roverTrack("signup"); window.gtag && gtag("event", "sign_up", { method: "download_form" });
+      go(true);
+    } catch (err) { go(false); }
+  });
+})();
+</script>
 <script src="assets/data.js"></script>
 <script src="assets/ui.js"></script>
 <script src="assets/bot.js"></script>
@@ -455,7 +480,7 @@ const REPO = "https://github.com/aluz123/rover";
 const ZIP = REPO + "/releases/latest/download/Rover.zip";
 document.querySelectorAll("[data-repo]").forEach(a => a.href = REPO);
 document.querySelectorAll("[data-repo-path]").forEach(a => a.href = REPO + a.dataset.repoPath);
-document.querySelectorAll("[data-download]").forEach(a => { a.href = ZIP; a.addEventListener("click", () => setTimeout(() => document.getElementById("dl-note").showModal(), 300)); });
+document.querySelectorAll("[data-download]").forEach(a => { a.href = ZIP; });
 document.querySelectorAll("[data-repo-text]").forEach(s => s.textContent = REPO);
 fetch("https://api.github.com/repos/" + REPO.split("github.com/")[1]).then(r => r.ok ? r.json() : null).then(j => {
   if (j && j.stargazers_count > 0) document.querySelectorAll(".stars").forEach(s => s.textContent = "★ " + j.stargazers_count.toLocaleString());

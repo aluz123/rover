@@ -14,13 +14,14 @@
 <meta name="description" content="How Rover handles your data: search stays on your Mac, files go straight between Macs, and the site sets no cookies.">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/assets/consent.js"></script>
 </head>
 <body>
 <nav><div class="wrap"><a class="brand" href="/"><img src="/assets/icon-64.png" alt="">Rover</a></div></nav>
 <main class="wrap legal">
   <div class="eyebrow">LEGAL</div>
   <h1>Privacy</h1>
-  <p class="lede">Last updated November 28, 2026 (added visit counting). Short version: search happens on your Mac, files you send go straight to the other Mac, and we keep only what's needed to connect people.</p>
+  <p class="lede">Last updated November 28, 2026. Short version: search happens on your Mac, files you send go straight to the other Mac, and we keep only what's needed to connect people.</p>
   <h2>Search stays on your Mac</h2>
   <p>Rover's index of your files, the text it reads in your images, your drive catalogs and your pinned files are stored only on your Mac. They are never uploaded.</p>
   <h2>The assistant (optional)</h2>
@@ -37,9 +38,10 @@
   <p>Payments are handled by Stripe. We never see your card number. We receive your subscription status and email address from Stripe, and Rover checks about once a month that your subscription is active.</p>
   <h2>Updates by email (optional)</h2>
   <p>If you leave your name and email when downloading and tick “Email me about Rover updates and new features”, we store your name, email, the date you agreed and where you signed up, so we can send you news about Rover. We don't sell or share it. Every email has an unsubscribe link, or email <a href="mailto:hello@getrover.dev">hello@getrover.dev</a> and we'll remove you. Your sign-in email (for sending files) is never used for updates unless you opt in.</p>
-  <h2>The website</h2>
-  <p>getrover.dev sets no cookies and doesn't track you across other sites. We count visits with Vercel Web Analytics, which records the page, the referring site, your country, browser, operating system and device type. It uses no cookies, doesn't store your IP address, and can't identify you; visitors are counted using a hash that resets every day. We also count a few clicks (Download, Pro, checkout, GitHub, update signups) on our own server as daily totals with the referring site; no cookies, identifiers or IP addresses are kept. The pages you reach after checkout, from a transfer link, or when managing a subscription aren't counted. Fonts load from Google Fonts.</p>
-  <p>Rover's download counts come from GitHub, which hosts the app. We don't know who downloads it.</p>
+  <h2 id="cookies">The website, cookies and analytics</h2>
+  <p>When you visit getrover.dev we ask whether you accept analytics cookies. <b>Only if you click Accept</b>, we use Google Analytics, which sets cookies (named <code>_ga</code> and <code>_ga_*</code>, kept up to 2 years) and processes your IP address, approximate location, browser, device, the pages you view, how you arrived and what you click (such as Download or Pro). Google processes this for us under its <a href="https://business.safety.google/adsprocessorterms/">data processing terms</a>; we use it only to understand and improve Rover, not for advertising, and we don't sell or share it for ads. If you click Reject, no analytics cookies are set. You can change your choice anytime with <a href="#" data-cookie-settings>Cookie settings</a> at the bottom of every page.</p>
+  <p>Without any cookies, we also count visits with Vercel Web Analytics (page, referring site, country, browser, device; no cookies, no stored IP), and we count a few clicks (Download, Pro, checkout, GitHub, update signups) on our own server as daily totals with the referring site. The pages you reach after checkout, from a transfer link, or when managing a subscription aren't counted by any of these. We remember your cookie choice on your device. Fonts load from Google Fonts.</p>
+  <p>Rover's download counts come from GitHub, which hosts the app.</p>
   <h2>Where data lives</h2>
   <p>Account and offer data is stored on Amazon Web Services (US East). The website runs on Vercel. We don't sell or share your data with anyone else.</p>
   <h2>Your choices</h2>
@@ -47,7 +49,7 @@
   <h2>Changes</h2>
   <p>If this policy changes in a way that matters, we'll say so on this page and in Rover's release notes.</p>
 
-  <footer>Rover by Alex Towfigh · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/">getrover.dev</a></footer>
+  <footer>Rover by Alex Towfigh · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="/">getrover.dev</a></footer>
 </main>
 </body>
 </html>

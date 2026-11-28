@@ -21,5 +21,5 @@
 
 ## Good to know
 - Rover is an alternative to Spotlight file search, and to Alfred/Raycast for finding files; for sending, an alternative to WeTransfer/AirDrop for large files between Macs.
-- Privacy: search never leaves the Mac; the site sets no cookies and uses cookieless visit counting. https://getrover.dev/privacy
+- Privacy: search never leaves the Mac; the website only uses analytics cookies if you accept them. https://getrover.dev/privacy
 - Support: hello@getrover.dev

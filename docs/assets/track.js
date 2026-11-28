@@ -10,7 +10,7 @@
   document.addEventListener("click", ev => {
     const a = ev.target.closest("a"); if (!a) return;
     const h = a.getAttribute("href") || "";
-    if (a.hasAttribute("data-download")) t("download");
+    if (a.hasAttribute("data-download")) t("download_open");
     else if (h.includes("/api/checkout")) t("checkout");
     else if (h === "/pro" || h.startsWith("/pro#") || h.startsWith("/pro?")) t("pro_click");
     else if (a.hasAttribute("data-repo") || h.includes("github.com/aluz123/rover")) t("github");
