@@ -415,15 +415,16 @@
   <span style="margin-left:auto;display:flex;gap:20px"><a href="#" data-repo>GitHub</a><a href="#" data-repo-path="/releases">Releases</a><a href="#" data-repo-path="/issues">Report a miss</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#" data-cookie-settings>Cookie settings</a></span>
 </div></footer>
 
-<dialog id="dl-note" style="max-width:460px;width:calc(100% - 32px);border:0;border-radius:18px;padding:26px;background:#1d1a33;color:#ece9ff;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.7);font:15px/1.6 var(--sans,system-ui)">
+<dialog id="dl-note" style="position:relative;max-width:460px;width:calc(100% - 32px);border:0;border-radius:18px;padding:26px;background:#1d1a33;color:#ece9ff;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.7);font:15px/1.6 var(--sans,system-ui)">
+  <button type="button" aria-label="Close" onclick="this.closest('dialog').close()" style="position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#b9b4d6;font-size:20px;line-height:1;cursor:pointer">×</button>
   <form id="dl-sub" style="margin:0">
-    <h3 style="margin:0 0 4px;font-size:20px">🔔 Get notified about updates &amp; new features</h3>
+    <h3 style="margin:0 40px 4px 0;font-size:20px">🔔 Get notified about updates &amp; new features</h3>
     <p style="margin:0 0 14px;color:#b9b4d6;font-size:14px">Rover is brand new and ships fixes and features every week. Leave your email and you'll hear about every new version.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <input name="name" placeholder="Name" autocomplete="name" maxlength="80" style="flex:1 1 140px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#14122a;color:#ece9ff;font:inherit;font-size:14.5px">
       <input name="email" type="email" placeholder="you@email.com" autocomplete="email" style="flex:1 1 140px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#14122a;color:#ece9ff;font:inherit;font-size:14.5px;flex-grow:2">
     </div>
-    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12.5px;line-height:1.45;color:#b9b4d6"><input name="consent" type="checkbox" style="margin-top:2px"> Email me about Rover updates and new features. Unsubscribe anytime. See the <a href="/privacy" style="color:#ffa766">privacy policy</a>.</label>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12.5px;line-height:1.45;color:#b9b4d6"><input name="consent" type="checkbox" style="margin-top:2px"><span>Email me about Rover updates and new features. Unsubscribe anytime. See the <a href="/privacy" style="color:#ffa766">privacy policy</a>.</span></label>
     <div id="dl-sub-msg" style="font-size:12.5px;color:#ff9b8a;min-height:18px;margin-top:6px"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px">
       <a href="#" id="dl-skip" style="font-size:13px;color:#8d88ad">Skip, just download</a>
@@ -431,7 +432,7 @@
     </div>
   </form>
   <div id="dl-steps" hidden>
-    <h3 style="margin:0 0 6px;font-size:19px" id="dl-steps-title">Your download has started</h3>
+    <h3 style="margin:0 40px 6px 0;font-size:19px" id="dl-steps-title">Your download has started</h3>
     <p style="margin:0 0 14px;color:#b9b4d6">Rover isn't notarized by Apple yet, so macOS asks once before opening it. It's safe, and the code is <a href="#" data-repo style="color:#ffa766">open source</a>.</p>
     <ol style="margin:0 0 18px;padding-left:20px">
       <li>Unzip Rover and drag it into <b>Applications</b>.</li>
