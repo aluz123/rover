@@ -1,7 +1,7 @@
 // Cookie consent + Google Analytics 4. GA (cookies, IP) loads only after the visitor clicks Accept.
 // The choice is remembered on this device; "Cookie settings" in the footer reopens the banner.
 (() => {
-  const GA_ID = "";   // e.g. "G-ABC123XYZ" (set once the Google Analytics property exists)
+  const GA_ID = "G-53ZLX21GMS";   // e.g. "G-ABC123XYZ" (set once the Google Analytics property exists)
   if (!GA_ID) { document.querySelectorAll("[data-cookie-settings]").forEach(a => a.hidden = true); return; }
   const KEY = "rover-consent";
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
