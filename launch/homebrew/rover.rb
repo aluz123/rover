@@ -3,8 +3,8 @@
 # Needs a notarized release (Homebrew rejects apps that Gatekeeper blocks).
 # On each release: update version and sha256 (from dist/release/Rover-<version>.zip.sha256).
 cask "rover" do
-  version "1.1.2"
-  sha256 "6b570ca082c24ac734140835b8b383c542156b48864ad1cb067d0a3076b5a2bc"
+  version "1.1.3"
+  sha256 "9c4f02c7fdda126d1f89fe59393b46833fb41cbf73beb8d3141e705957644c90"
 
   url "https://github.com/aluz123/rover/releases/download/v#{version}/Rover-#{version}.zip"
   name "Rover"
