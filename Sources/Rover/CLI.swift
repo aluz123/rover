@@ -7,7 +7,7 @@ import SwiftUI
 enum CLI {
     /// Commands the assistant may not run (see ClaudeCodeAgent): anything that changes files, settings or accounts,
     /// or moves data off the Mac. They stay available to people typing in Terminal.
-    static let notForAssistant: Set<String> = ["mv", "rule", "undo", "send", "receive", "signin", "inbox", "accept", "pro", "--index", "--render-pro", "--render-junk"]
+    static let notForAssistant: Set<String> = ["mv", "rule", "undo", "send", "receive", "signin", "inbox", "accept", "pro", "--index", "--render-pro", "--render-junk", "update"]
 
     static func run(_ args: [String]) -> Never {
         if ProcessInfo.processInfo.environment["ROVER_ASSISTANT"] != nil, let c = args.first, notForAssistant.contains(c) {
@@ -154,6 +154,27 @@ enum CLI {
             print("folder: \(Paths.pretty(r.folder)) · \(r.hits.count) items")
             for h in r.hits.prefix(6) { print("  " + (h.isDir ? "📁 " : "   ") + Paths.pretty(h.path)) }
             exit(0)
+        }
+        if args.first == "update" {
+            // rover update --check            → is a newer, correctly signed version out?
+            // rover update --stage <Rover.app> → download, verify, and swap it into that copy (tests; no relaunch)
+            setvbuf(stdout, nil, _IOLBF, 0)
+            var finished = false
+            Updater.shared.check { rel in
+                guard let rel = rel else { print("up to date (\(Updater.current)) or no valid update"); exit(0) }
+                print("update available: \(rel.version) (running \(Updater.current))")
+                guard args.count == 3, args[1] == "--stage" else { exit(0) }
+                Updater.shared.prepare(rel) { r in
+                    switch r {
+                    case .failure(let f): print("refused: \(f)"); exit(1)
+                    case .success(let app):
+                        let p = Process(); p.executableURL = URL(fileURLWithPath: "/bin/sh")
+                        p.arguments = ["-c", Updater.swapScript(newApp: app, target: URL(fileURLWithPath: args[2]), pid: 999_999, relaunch: false)]
+                        try? p.run(); p.waitUntilExit(); print(p.terminationStatus == 0 ? "swapped in \(rel.version)" : "swap failed"); finished = true; exit(p.terminationStatus == 0 ? 0 : 1)
+                    }
+                }
+            }
+            while !finished { RunLoop.main.run(until: Date().addingTimeInterval(0.1)) }
         }
         ProCLI.run(args, e)   // Pro commands (official build only)
         if args.first == "--render-junk", args.count == 2 {

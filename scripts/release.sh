@@ -58,4 +58,15 @@ cp "$ZIP" dist/release/Rover.zip   # stable name for releases/latest/download/Ro
 shasum -a 256 "$ZIP" | tee "$ZIP.sha256"
 for f in Rover rover-send; do echo "$f: $(lipo -archs "$APP/Contents/MacOS/$f")"; done
 codesign --verify --strict --deep "$APP" && echo "signature: ok"
+# Signed update feed for Rover's self-updater (docs/update.json, deployed with the site)
+KEY=launch/pro/signing-key.pem
+if [ -f "$KEY" ]; then
+  SHA=$(shasum -a 256 "$ZIP" | cut -d' ' -f1)
+  node -e '
+    const c=require("crypto"),fs=require("fs"); const [v,sha,key,notes]=process.argv.slice(1);
+    const sig=c.sign(null,Buffer.from(`rover-update|${v}|${sha}`),c.createPrivateKey(fs.readFileSync(key,"utf8"))).toString("base64url");
+    fs.writeFileSync("docs/update.json", JSON.stringify({version:v,url:`https://github.com/aluz123/rover/releases/download/v${v}/Rover-${v}.zip`,sha256:sha,sig,notes},null,2)+"\n");
+  ' "$VER" "$SHA" "$KEY" "${NOTES:-}"
+  echo "update feed: docs/update.json ($VER) — deploy the site after publishing the GitHub release"
+fi
 echo "release: $ZIP"

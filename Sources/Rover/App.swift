@@ -61,6 +61,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         UNUserNotificationCenter.current().delegate = NotificationOpener.shared
         Checkup.start()
         ProJobs.start()
+        Updater.shared.start()
         DispatchQueue.main.asyncAfter(deadline: .now() + 20) { AppDelegate.renewLicense(); self.renewTimer = self.renewTimer ?? Timer.scheduledTimer(withTimeInterval: 12 * 3600, repeats: true) { _ in AppDelegate.renewLicense() } }
         if Account.shared.signedIn { Account.shared.registerDevice(); Inbox.shared.start() }
         NSApp.servicesProvider = services
@@ -157,6 +158,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func statusClicked() {
         if NSApp.currentEvent?.type == .rightMouseUp || NSApp.currentEvent?.modifierFlags.contains(.control) == true {
             let m = NSMenu()
+            if let u = Updater.shared.available {
+                m.addItem(withTitle: Updater.shared.installing ? "Updating to Rover \(u.version)…" : "Update to Rover \(u.version)…", action: #selector(installUpdate), keyEquivalent: "").target = self
+                m.addItem(.separator())
+            }
             m.addItem(withTitle: "Search  (\(Shortcut.current.label))", action: #selector(toggle), keyEquivalent: "").target = self
             m.addItem(.separator())
             let info = NSMenuItem(title: "\(Engine.shared.fileCount.formatted()) files indexed", action: nil, keyEquivalent: "")
@@ -261,6 +266,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func showAccess() { AccessWindow.shared.show() }
     @objc func freeUp() { JunkWindow.shared.show() }
     @objc func showPro() { ProWindow.shared.show() }
+    @objc func installUpdate() { if let u = Updater.shared.available { Updater.shared.install(u) } }
     /// Opens Stripe's billing page for this subscription (cancel, change card, invoices). The key rides in the
     /// fragment, which browsers never send to a server; the page posts it to /api/portal.
     @objc func manageSubscription() {
