@@ -52,5 +52,6 @@ public final class DriveCatalog {
     public func refresh(maxAge: Double = 0, force: Bool = false) {}
     public func catalog(path root: String, name: String, uuid: String) {}
     public func forget(_ uuid: String) {}
-    public func hits(for q: ParsedQuery, excluding: Set<String>, limit: Int = 30) -> [Hit] { [] }
+    public func hits(for q: ParsedQuery, excluding: Set<String>, limit: Int = 30, stale: () -> Bool = { false }) -> [Hit] { [] }
+    public func warm() {}
 }

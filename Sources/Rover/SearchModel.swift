@@ -177,11 +177,11 @@ final class SearchModel: ObservableObject {
             }
             let r = e.search(empty ? "recent" : t, limit: 60)
             let pins = empty && License.isPro ? Assistant.hits(for: Pins.all) : []
-            // Rover Pro: text in screenshots/images, what's in photos, and files on drives that aren't plugged in
-            let seen = Set(r.hits.map { $0.path })
-            let imageHits = !empty && License.isPro ? ImageIndex.shared.hits(for: r.query, excluding: seen) : []
-            let driveHits = !empty && License.isPro ? DriveCatalog.shared.hits(for: r.query, excluding: seen) : []
+            // Rover Pro extras (text in images, unplugged drives) come a moment later on their own queue, so a big
+            // drive catalog can never hold up typing. See addProHits.
+            let imageHits: [Hit] = [], driveHits: [Hit] = []
             let imageFirst = r.query.kinds.contains(.image) || (r.hits.first?.score ?? 0) < 160
+            if !empty && License.isPro { self.addProHits(g, t, r, imageFirst: imageFirst) }
             DispatchQueue.main.async {
                 guard g == self.gen else { return }
                 let keep = self.hits.indices.contains(self.selected) ? self.hits[self.selected].path : nil
@@ -211,6 +211,33 @@ final class SearchModel: ObservableObject {
         }
     }
     private var lastText = ""
+    private let proQ = DispatchQueue(label: "rover.pro-hits", qos: .userInitiated)
+
+    /// Adds image and drive results for this keystroke once they're ready, unless a newer keystroke came in.
+    private func addProHits(_ g: Int, _ t: String, _ r: SearchResult, imageFirst: Bool) {
+        proQ.async { [weak self] in
+            guard let self = self else { return }
+            let stale = { [weak self] in (self?.gen ?? g) != g }
+            if stale() { return }
+            let seen = Set(r.hits.map { $0.path })
+            let imageHits = ImageIndex.shared.hits(for: r.query, excluding: seen)
+            if stale() { return }
+            let driveHits = DriveCatalog.shared.hits(for: r.query, excluding: seen, stale: stale)
+            if imageHits.isEmpty && driveHits.isEmpty { return }
+            DispatchQueue.main.async {
+                guard g == self.gen, t == self.lastText else { return }
+                let sel = self.current?.path
+                var merged = self.hits
+                let fresh = imageHits.filter { h in !merged.contains { $0.path == h.path } }
+                merged = imageFirst ? fresh + merged : merged + fresh
+                merged += driveHits.filter { h in !merged.contains { $0.path == h.path } }
+                self.setHits(merged)
+                if let sel = sel, let i = self.hits.firstIndex(where: { $0.path == sel }) { self.selected = i }
+                if !imageHits.isEmpty { self.stats += " · \(imageHits.count) in images" }
+                if !driveHits.isEmpty { self.stats += " · \(driveHits.count) on drives" }
+            }
+        }
+    }
 
     private func scheduleContent(_ g: Int, _ t: String, _ r: SearchResult) {
         let wantContent = !r.query.contentWords.isEmpty || r.hits.count < 12 || (r.hits.first?.score ?? 0) < 160
